@@ -1,0 +1,31 @@
+{
+  "MRData": {
+    "xmlns": "",
+    "series": "f1",
+    "url": "http://api.jolpi.ca/ergast/f1/2024/1/pitstops/",
+    "limit": "30",
+    "offset": "0",
+    "total": "42",
+    "RaceTable": {
+      "season": "2024",
+      "round": "1",
+      "Races": [
+        {
+          "season": "2024",
+          "round": "1",
+          "raceName": "Bahrain Grand Prix",
+          "Circuit": {
+            "circuitId": "bahrain",
+            "circuitName": "Bahrain International Circuit",
+            "Location": {}
+          },
+          "date": "2024-03-02",
+          "time": "15:00:00Z",
+          "PitStops": [
+            { "driverId": "max_verstappen", "lap": "15", "stop": "1", "time": "17:22:35", "duration": "24.127" }
+          ]
+        }
+      ]
+    }
+  }
+}

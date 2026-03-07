@@ -1,0 +1,38 @@
+{
+  "MRData": {
+    "xmlns": "",
+    "series": "f1",
+    "url": "http://api.jolpi.ca/ergast/f1/2024/qualifying/",
+    "limit": "30",
+    "offset": "0",
+    "total": "20",
+    "RaceTable": {
+      "season": "2024",
+      "Races": [
+        {
+          "season": "2024",
+          "round": "1",
+          "raceName": "Bahrain Grand Prix",
+          "Circuit": {
+            "circuitId": "bahrain",
+            "circuitName": "Bahrain International Circuit",
+            "Location": {}
+          },
+          "date": "2024-03-02",
+          "time": "15:00:00Z",
+          "QualifyingResults": [
+            {
+              "number": "1",
+              "position": "1",
+              "Driver": { "driverId": "max_verstappen", "code": "VER", "givenName": "Max", "familyName": "Verstappen" },
+              "Constructor": { "constructorId": "red_bull", "name": "Red Bull" },
+              "Q1": "1:30.031",
+              "Q2": "1:29.174",
+              "Q3": "1:29.179"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
