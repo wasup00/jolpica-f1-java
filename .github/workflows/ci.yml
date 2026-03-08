@@ -28,3 +28,56 @@ jobs:
         with:
           name: test-results
           path: target/surefire-reports/
+
+  version-check:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Get PR version
+        id: pr_version
+        run: |
+          VERSION=$(grep -m1 '<version>' pom.xml | sed 's/.*<version>\(.*\)<\/version>.*/\1/')
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Get base branch version
+        id: base_version
+        run: |
+          git fetch origin ${{ github.base_ref }}
+          BASE_VERSION=$(git show origin/${{ github.base_ref }}:pom.xml | grep -m1 '<version>' | sed 's/.*<version>\(.*\)<\/version>.*/\1/')
+          echo "version=$BASE_VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Enforce version bump
+        run: |
+          PR_VERSION="${{ steps.pr_version.outputs.version }}"
+          BASE_VERSION="${{ steps.base_version.outputs.version }}"
+          echo "Base version: $BASE_VERSION"
+          echo "PR version:   $PR_VERSION"
+
+          if echo "$PR_VERSION" | grep -q "SNAPSHOT"; then
+            echo "::error::SNAPSHOT versions are not allowed on main."
+            exit 1
+          fi
+
+          # Compare semver: split into major.minor.patch and check PR > base
+          IFS='.' read -r BASE_MAJOR BASE_MINOR BASE_PATCH <<< "$BASE_VERSION"
+          IFS='.' read -r PR_MAJOR PR_MINOR PR_PATCH <<< "$PR_VERSION"
+
+          is_higher=false
+          if [ "$PR_MAJOR" -gt "$BASE_MAJOR" ]; then
+            is_higher=true
+          elif [ "$PR_MAJOR" -eq "$BASE_MAJOR" ] && [ "$PR_MINOR" -gt "$BASE_MINOR" ]; then
+            is_higher=true
+          elif [ "$PR_MAJOR" -eq "$BASE_MAJOR" ] && [ "$PR_MINOR" -eq "$BASE_MINOR" ] && [ "$PR_PATCH" -gt "$BASE_PATCH" ]; then
+            is_higher=true
+          fi
+
+          if [ "$is_higher" = false ]; then
+            echo "::error::Version $PR_VERSION is not higher than $BASE_VERSION. Please bump the version."
+            exit 1
+          fi
+
+          echo "Version check passed: $BASE_VERSION -> $PR_VERSION"
