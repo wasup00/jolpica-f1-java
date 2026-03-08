@@ -57,7 +57,7 @@ public class PaginationHandler {
 
             result = result == null ? pageResult : merger.apply(result, pageResult);
 
-            int total = data.totalAsInt();
+            int total = data.total();
             currentOffset += limit;
             if (currentOffset >= total) {
                 break;

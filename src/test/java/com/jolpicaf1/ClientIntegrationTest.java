@@ -53,7 +53,7 @@ class ClientIntegrationTest {
         enqueue("drivers.json");
         DriverResponse response = client.drivers().season(2024).fetch();
         assertThat(response.drivers()).hasSize(1);
-        assertThat(response.drivers().get(0).driverId()).isEqualTo("max_verstappen");
+        assertThat(response.drivers().getFirst().driverId()).isEqualTo("max_verstappen");
         assertThat(response.total()).isEqualTo(26);
     }
 
@@ -62,8 +62,8 @@ class ClientIntegrationTest {
         enqueue("results.json");
         RaceResponse response = client.results().season(2021).round(9).fetch();
         assertThat(response.races()).hasSize(1);
-        assertThat(response.races().get(0).results()).hasSize(1);
-        assertThat(response.races().get(0).results().get(0).driver().driverId()).isEqualTo("max_verstappen");
+        assertThat(response.races().getFirst().results()).hasSize(1);
+        assertThat(response.races().getFirst().results().getFirst().driver().driverId()).isEqualTo("max_verstappen");
     }
 
     @Test
@@ -71,8 +71,8 @@ class ClientIntegrationTest {
         enqueue("qualifying.json");
         RaceResponse response = client.qualifying().season(2024).fetch();
         assertThat(response.races()).hasSize(1);
-        assertThat(response.races().get(0).qualifyingResults()).hasSize(1);
-        assertThat(response.races().get(0).qualifyingResults().get(0).q3()).isEqualTo("1:29.179");
+        assertThat(response.races().getFirst().qualifyingResults()).hasSize(1);
+        assertThat(response.races().getFirst().qualifyingResults().getFirst().q3()).isEqualTo("1:29.179");
     }
 
     @Test
@@ -80,8 +80,8 @@ class ClientIntegrationTest {
         enqueue("laps.json");
         RaceResponse response = client.laps().season(2024).round(1).limit(100).fetch();
         assertThat(response.races()).hasSize(1);
-        assertThat(response.races().get(0).laps()).hasSize(1);
-        assertThat(response.races().get(0).laps().get(0).timings()).hasSize(2);
+        assertThat(response.races().getFirst().laps()).hasSize(1);
+        assertThat(response.races().getFirst().laps().getFirst().timings()).hasSize(2);
     }
 
     @Test
@@ -89,7 +89,7 @@ class ClientIntegrationTest {
         enqueue("pitstops.json");
         RaceResponse response = client.pitStops().season(2024).round(1).fetch();
         assertThat(response.races()).hasSize(1);
-        assertThat(response.races().get(0).pitStops()).hasSize(1);
+        assertThat(response.races().getFirst().pitStops()).hasSize(1);
     }
 
     @Test
@@ -97,8 +97,8 @@ class ClientIntegrationTest {
         enqueue("driverstandings.json");
         StandingsResponse response = client.driverStandings().season(2024).fetch();
         assertThat(response.standingsLists()).hasSize(1);
-        assertThat(response.standingsLists().get(0).driverStandings()).hasSize(1);
-        assertThat(response.standingsLists().get(0).driverStandings().get(0).points()).isEqualTo("437");
+        assertThat(response.standingsLists().getFirst().driverStandings()).hasSize(1);
+        assertThat(response.standingsLists().getFirst().driverStandings().getFirst().points()).isEqualTo(437.0);
     }
 
     @Test
@@ -106,8 +106,8 @@ class ClientIntegrationTest {
         enqueue("constructorstandings.json");
         StandingsResponse response = client.constructorStandings().season(2024).fetch();
         assertThat(response.standingsLists()).hasSize(1);
-        assertThat(response.standingsLists().get(0).constructorStandings()).hasSize(1);
-        assertThat(response.standingsLists().get(0).constructorStandings().get(0).constructor().name()).isEqualTo("McLaren");
+        assertThat(response.standingsLists().getFirst().constructorStandings()).hasSize(1);
+        assertThat(response.standingsLists().getFirst().constructorStandings().getFirst().constructor().name()).isEqualTo("McLaren");
     }
 
     @Test
@@ -139,7 +139,7 @@ class ClientIntegrationTest {
 
         DriverResponse response = client.drivers().limit(1).fetchAll();
         assertThat(response.drivers()).hasSize(2);
-        assertThat(response.drivers().get(0).driverId()).isEqualTo("verstappen");
+        assertThat(response.drivers().getFirst().driverId()).isEqualTo("verstappen");
         assertThat(response.drivers().get(1).driverId()).isEqualTo("hamilton");
     }
 

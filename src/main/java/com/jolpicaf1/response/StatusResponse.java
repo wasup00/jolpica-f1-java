@@ -21,7 +21,7 @@ public record StatusResponse(
         var table = data.statusTable();
         return new StatusResponse(
             table != null && table.status() != null ? table.status() : List.of(),
-            data.limitAsInt(), data.offsetAsInt(), data.totalAsInt(), data.url()
+            data.limit(), data.offset(), data.total(), data.url()
         );
     }
 

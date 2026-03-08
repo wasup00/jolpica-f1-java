@@ -9,9 +9,9 @@ public record MRData(
     String xmlns,
     String series,
     String url,
-    String limit,
-    String offset,
-    String total,
+    int limit,
+    int offset,
+    int total,
     @JsonProperty("DriverTable") DriverTable driverTable,
     @JsonProperty("RaceTable") RaceTable raceTable,
     @JsonProperty("CircuitTable") CircuitTable circuitTable,
@@ -19,16 +19,4 @@ public record MRData(
     @JsonProperty("StandingsTable") StandingsTable standingsTable,
     @JsonProperty("SeasonTable") SeasonTable seasonTable,
     @JsonProperty("StatusTable") StatusTable statusTable
-) {
-    public int limitAsInt() {
-        return limit != null ? Integer.parseInt(limit) : 30;
-    }
-
-    public int offsetAsInt() {
-        return offset != null ? Integer.parseInt(offset) : 0;
-    }
-
-    public int totalAsInt() {
-        return total != null ? Integer.parseInt(total) : 0;
-    }
-}
+) {}

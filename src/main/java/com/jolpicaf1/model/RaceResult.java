@@ -5,14 +5,14 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record RaceResult(
-    String number,
-    String position,
+    Integer number,
+    Integer position,
     String positionText,
-    String points,
+    Double points,
     @JsonProperty("Driver") Driver driver,
     @JsonProperty("Constructor") Constructor constructor,
-    String grid,
-    String laps,
+    Integer grid,
+    Integer laps,
     String status,
     @JsonProperty("Time") Time time,
     @JsonProperty("FastestLap") FastestLap fastestLap

@@ -21,7 +21,7 @@ public record CircuitResponse(
         var table = data.circuitTable();
         return new CircuitResponse(
             table != null && table.circuits() != null ? table.circuits() : List.of(),
-            data.limitAsInt(), data.offsetAsInt(), data.totalAsInt(), data.url()
+            data.limit(), data.offset(), data.total(), data.url()
         );
     }
 

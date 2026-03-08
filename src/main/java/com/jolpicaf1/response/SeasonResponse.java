@@ -21,7 +21,7 @@ public record SeasonResponse(
         var table = data.seasonTable();
         return new SeasonResponse(
             table != null && table.seasons() != null ? table.seasons() : List.of(),
-            data.limitAsInt(), data.offsetAsInt(), data.totalAsInt(), data.url()
+            data.limit(), data.offset(), data.total(), data.url()
         );
     }
 

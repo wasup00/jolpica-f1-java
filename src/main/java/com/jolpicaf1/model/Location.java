@@ -5,8 +5,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record Location(
-    @JsonProperty("lat") String lat,
-    @JsonProperty("long") String lng,
+    @JsonProperty("lat") Double lat,
+    @JsonProperty("long") Double lng,
     String locality,
     String country
 ) {}

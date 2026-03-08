@@ -5,8 +5,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record QualifyingResult(
-    String number,
-    String position,
+    Integer number,
+    Integer position,
     @JsonProperty("Driver") Driver driver,
     @JsonProperty("Constructor") Constructor constructor,
     @JsonProperty("Q1") String q1,

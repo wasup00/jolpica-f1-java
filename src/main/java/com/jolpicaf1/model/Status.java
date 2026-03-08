@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record Status(
-    String statusId,
-    String count,
+    int statusId,
+    int count,
     String status
 ) {}

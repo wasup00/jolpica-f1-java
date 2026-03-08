@@ -7,10 +7,10 @@ import java.util.List;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record DriverStanding(
-    String position,
+    int position,
     String positionText,
-    String points,
-    String wins,
+    double points,
+    int wins,
     @JsonProperty("Driver") Driver driver,
     @JsonProperty("Constructors") List<Constructor> constructors
 ) {}

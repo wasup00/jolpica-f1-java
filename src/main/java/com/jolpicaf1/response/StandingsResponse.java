@@ -21,7 +21,7 @@ public record StandingsResponse(
         var table = data.standingsTable();
         return new StandingsResponse(
             table != null && table.standingsLists() != null ? table.standingsLists() : List.of(),
-            data.limitAsInt(), data.offsetAsInt(), data.totalAsInt(), data.url()
+            data.limit(), data.offset(), data.total(), data.url()
         );
     }
 

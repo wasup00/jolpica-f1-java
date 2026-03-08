@@ -21,7 +21,7 @@ public record RaceResponse(
         var table = data.raceTable();
         return new RaceResponse(
             table != null && table.races() != null ? table.races() : List.of(),
-            data.limitAsInt(), data.offsetAsInt(), data.totalAsInt(), data.url()
+            data.limit(), data.offset(), data.total(), data.url()
         );
     }
 

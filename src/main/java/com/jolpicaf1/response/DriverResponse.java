@@ -21,7 +21,7 @@ public record DriverResponse(
         var table = data.driverTable();
         return new DriverResponse(
             table != null && table.drivers() != null ? table.drivers() : List.of(),
-            data.limitAsInt(), data.offsetAsInt(), data.totalAsInt(), data.url()
+            data.limit(), data.offset(), data.total(), data.url()
         );
     }
 

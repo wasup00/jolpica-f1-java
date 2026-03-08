@@ -21,7 +21,7 @@ public record ConstructorResponse(
         var table = data.constructorTable();
         return new ConstructorResponse(
             table != null && table.constructors() != null ? table.constructors() : List.of(),
-            data.limitAsInt(), data.offsetAsInt(), data.totalAsInt(), data.url()
+            data.limit(), data.offset(), data.total(), data.url()
         );
     }
 
