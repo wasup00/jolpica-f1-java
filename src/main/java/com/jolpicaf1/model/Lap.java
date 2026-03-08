@@ -9,4 +9,8 @@ import java.util.List;
 public record Lap(
     Integer number,
     @JsonProperty("Timings") List<LapTiming> timings
-) {}
+) {
+    public Lap {
+        timings = timings == null ? List.of() : List.copyOf(timings);
+    }
+}

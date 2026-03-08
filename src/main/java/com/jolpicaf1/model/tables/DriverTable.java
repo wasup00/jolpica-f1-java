@@ -11,4 +11,8 @@ public record DriverTable(
     String season,
     String driverId,
     @JsonProperty("Drivers") List<Driver> drivers
-) {}
+) {
+    public DriverTable {
+        drivers = drivers == null ? List.of() : List.copyOf(drivers);
+    }
+}

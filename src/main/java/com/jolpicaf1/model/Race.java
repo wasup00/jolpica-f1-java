@@ -19,4 +19,12 @@ public record Race(
     @JsonProperty("SprintResults") List<RaceResult> sprintResults,
     @JsonProperty("Laps") List<Lap> laps,
     @JsonProperty("PitStops") List<PitStop> pitStops
-) {}
+) {
+    public Race {
+        results = results == null ? List.of() : List.copyOf(results);
+        qualifyingResults = qualifyingResults == null ? List.of() : List.copyOf(qualifyingResults);
+        sprintResults = sprintResults == null ? List.of() : List.copyOf(sprintResults);
+        laps = laps == null ? List.of() : List.copyOf(laps);
+        pitStops = pitStops == null ? List.of() : List.copyOf(pitStops);
+    }
+}

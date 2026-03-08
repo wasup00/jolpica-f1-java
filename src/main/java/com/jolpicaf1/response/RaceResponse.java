@@ -13,6 +13,10 @@ public record RaceResponse(
     Integer total,
     String url
 ) {
+    public RaceResponse {
+        races = races == null ? List.of() : List.copyOf(races);
+    }
+
     public boolean hasMore() {
         return offset + limit < total;
     }
@@ -20,7 +24,7 @@ public record RaceResponse(
     public static RaceResponse from(MRData data) {
         var table = data.raceTable();
         return new RaceResponse(
-            table != null && table.races() != null ? table.races() : List.of(),
+            table != null ? table.races() : List.of(),
             data.limit(), data.offset(), data.total(), data.url()
         );
     }

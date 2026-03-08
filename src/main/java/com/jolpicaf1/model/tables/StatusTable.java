@@ -9,4 +9,8 @@ import java.util.List;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record StatusTable(
     @JsonProperty("Status") List<Status> status
-) {}
+) {
+    public StatusTable {
+        status = status == null ? List.of() : List.copyOf(status);
+    }
+}

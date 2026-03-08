@@ -13,6 +13,10 @@ public record StandingsResponse(
     Integer total,
     String url
 ) {
+    public StandingsResponse {
+        standingsLists = standingsLists == null ? List.of() : List.copyOf(standingsLists);
+    }
+
     public boolean hasMore() {
         return offset + limit < total;
     }
@@ -20,7 +24,7 @@ public record StandingsResponse(
     public static StandingsResponse from(MRData data) {
         var table = data.standingsTable();
         return new StandingsResponse(
-            table != null && table.standingsLists() != null ? table.standingsLists() : List.of(),
+            table != null ? table.standingsLists() : List.of(),
             data.limit(), data.offset(), data.total(), data.url()
         );
     }

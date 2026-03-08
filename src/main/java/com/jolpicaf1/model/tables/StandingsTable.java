@@ -10,4 +10,8 @@ import java.util.List;
 public record StandingsTable(
     String season,
     @JsonProperty("StandingsLists") List<StandingsList> standingsLists
-) {}
+) {
+    public StandingsTable {
+        standingsLists = standingsLists == null ? List.of() : List.copyOf(standingsLists);
+    }
+}

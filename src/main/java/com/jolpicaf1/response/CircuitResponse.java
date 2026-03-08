@@ -13,6 +13,10 @@ public record CircuitResponse(
     Integer total,
     String url
 ) {
+    public CircuitResponse {
+        circuits = circuits == null ? List.of() : List.copyOf(circuits);
+    }
+
     public boolean hasMore() {
         return offset + limit < total;
     }
@@ -20,7 +24,7 @@ public record CircuitResponse(
     public static CircuitResponse from(MRData data) {
         var table = data.circuitTable();
         return new CircuitResponse(
-            table != null && table.circuits() != null ? table.circuits() : List.of(),
+            table != null ? table.circuits() : List.of(),
             data.limit(), data.offset(), data.total(), data.url()
         );
     }

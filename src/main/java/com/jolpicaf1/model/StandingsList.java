@@ -11,4 +11,9 @@ public record StandingsList(
     String round,
     @JsonProperty("DriverStandings") List<DriverStanding> driverStandings,
     @JsonProperty("ConstructorStandings") List<ConstructorStanding> constructorStandings
-) {}
+) {
+    public StandingsList {
+        driverStandings = driverStandings == null ? List.of() : List.copyOf(driverStandings);
+        constructorStandings = constructorStandings == null ? List.of() : List.copyOf(constructorStandings);
+    }
+}

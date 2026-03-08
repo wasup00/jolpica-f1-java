@@ -13,4 +13,8 @@ public record DriverStanding(
     Integer wins,
     @JsonProperty("Driver") Driver driver,
     @JsonProperty("Constructors") List<Constructor> constructors
-) {}
+) {
+    public DriverStanding {
+        constructors = constructors == null ? List.of() : List.copyOf(constructors);
+    }
+}

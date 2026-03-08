@@ -13,6 +13,10 @@ public record ConstructorResponse(
     Integer total,
     String url
 ) {
+    public ConstructorResponse {
+        constructors = constructors == null ? List.of() : List.copyOf(constructors);
+    }
+
     public boolean hasMore() {
         return offset + limit < total;
     }
@@ -20,7 +24,7 @@ public record ConstructorResponse(
     public static ConstructorResponse from(MRData data) {
         var table = data.constructorTable();
         return new ConstructorResponse(
-            table != null && table.constructors() != null ? table.constructors() : List.of(),
+            table != null ? table.constructors() : List.of(),
             data.limit(), data.offset(), data.total(), data.url()
         );
     }

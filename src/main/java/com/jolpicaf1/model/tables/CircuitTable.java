@@ -11,4 +11,8 @@ public record CircuitTable(
     String season,
     String circuitId,
     @JsonProperty("Circuits") List<Circuit> circuits
-) {}
+) {
+    public CircuitTable {
+        circuits = circuits == null ? List.of() : List.copyOf(circuits);
+    }
+}

@@ -13,6 +13,10 @@ public record DriverResponse(
     Integer total,
     String url
 ) {
+    public DriverResponse {
+        drivers = drivers == null ? List.of() : List.copyOf(drivers);
+    }
+
     public boolean hasMore() {
         return offset + limit < total;
     }
@@ -20,7 +24,7 @@ public record DriverResponse(
     public static DriverResponse from(MRData data) {
         var table = data.driverTable();
         return new DriverResponse(
-            table != null && table.drivers() != null ? table.drivers() : List.of(),
+            table != null ? table.drivers() : List.of(),
             data.limit(), data.offset(), data.total(), data.url()
         );
     }

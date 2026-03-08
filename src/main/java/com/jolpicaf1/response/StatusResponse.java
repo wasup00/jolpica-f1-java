@@ -13,6 +13,10 @@ public record StatusResponse(
     Integer total,
     String url
 ) {
+    public StatusResponse {
+        status = status == null ? List.of() : List.copyOf(status);
+    }
+
     public boolean hasMore() {
         return offset + limit < total;
     }
@@ -20,7 +24,7 @@ public record StatusResponse(
     public static StatusResponse from(MRData data) {
         var table = data.statusTable();
         return new StatusResponse(
-            table != null && table.status() != null ? table.status() : List.of(),
+            table != null ? table.status() : List.of(),
             data.limit(), data.offset(), data.total(), data.url()
         );
     }

@@ -9,4 +9,8 @@ import java.util.List;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record SeasonTable(
     @JsonProperty("Seasons") List<Season> seasons
-) {}
+) {
+    public SeasonTable {
+        seasons = seasons == null ? List.of() : List.copyOf(seasons);
+    }
+}

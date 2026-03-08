@@ -11,4 +11,8 @@ public record RaceTable(
     String season,
     String round,
     @JsonProperty("Races") List<Race> races
-) {}
+) {
+    public RaceTable {
+        races = races == null ? List.of() : List.copyOf(races);
+    }
+}

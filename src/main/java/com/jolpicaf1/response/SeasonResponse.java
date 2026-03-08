@@ -13,6 +13,10 @@ public record SeasonResponse(
     Integer total,
     String url
 ) {
+    public SeasonResponse {
+        seasons = seasons == null ? List.of() : List.copyOf(seasons);
+    }
+
     public boolean hasMore() {
         return offset + limit < total;
     }
@@ -20,7 +24,7 @@ public record SeasonResponse(
     public static SeasonResponse from(MRData data) {
         var table = data.seasonTable();
         return new SeasonResponse(
-            table != null && table.seasons() != null ? table.seasons() : List.of(),
+            table != null ? table.seasons() : List.of(),
             data.limit(), data.offset(), data.total(), data.url()
         );
     }

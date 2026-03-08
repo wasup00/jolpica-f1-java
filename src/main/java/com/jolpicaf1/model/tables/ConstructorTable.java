@@ -11,4 +11,8 @@ public record ConstructorTable(
     String season,
     String constructorId,
     @JsonProperty("Constructors") List<Constructor> constructors
-) {}
+) {
+    public ConstructorTable {
+        constructors = constructors == null ? List.of() : List.copyOf(constructors);
+    }
+}
