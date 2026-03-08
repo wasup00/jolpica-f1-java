@@ -5,9 +5,9 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record ConstructorStanding(
-    int position,
+    Integer position,
     String positionText,
-    double points,
-    int wins,
+    Double points,
+    Integer wins,
     @JsonProperty("Constructor") Constructor constructor
 ) {}

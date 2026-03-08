@@ -7,6 +7,6 @@ import java.util.List;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record Lap(
-    int number,
+    Integer number,
     @JsonProperty("Timings") List<LapTiming> timings
 ) {}

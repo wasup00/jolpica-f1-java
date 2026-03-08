@@ -8,9 +8,9 @@ import java.util.List;
 
 public record SeasonResponse(
     List<Season> seasons,
-    int limit,
-    int offset,
-    int total,
+    Integer limit,
+    Integer offset,
+    Integer total,
     String url
 ) {
     public boolean hasMore() {

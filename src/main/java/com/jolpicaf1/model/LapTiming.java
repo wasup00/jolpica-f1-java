@@ -5,6 +5,6 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record LapTiming(
     String driverId,
-    int position,
+    Integer position,
     String time
 ) {}

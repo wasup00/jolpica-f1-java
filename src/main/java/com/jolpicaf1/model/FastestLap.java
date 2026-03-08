@@ -5,8 +5,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record FastestLap(
-    int rank,
-    int lap,
+    Integer rank,
+    Integer lap,
     @JsonProperty("Time") Time time,
     @JsonProperty("AverageSpeed") AverageSpeed averageSpeed
 ) {}
