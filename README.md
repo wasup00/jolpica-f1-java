@@ -21,7 +21,7 @@ Type-safe Java SDK for the [Jolpica F1 API](https://api.jolpi.ca/ergast/f1/) —
 
 ```xml
 <dependency>
-    <groupId>io.github.guillaumefalourd</groupId>
+    <groupId>io.github.wasup00</groupId>
     <artifactId>jolpica-f1-java</artifactId>
     <version>1.0.0</version>
 </dependency>
@@ -30,7 +30,7 @@ Type-safe Java SDK for the [Jolpica F1 API](https://api.jolpi.ca/ergast/f1/) —
 ### Gradle
 
 ```groovy
-implementation 'io.github.guillaumefalourd:jolpica-f1-java:1.0.0'
+implementation 'io.github.wasup00:jolpica-f1-java:1.0.0'
 ```
 
 ## Quick Start

@@ -4,14 +4,14 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>io.github.guillaumefalourd</groupId>
+    <groupId>io.github.wasup00</groupId>
     <artifactId>jolpica-f1-java</artifactId>
     <version>1.0.0-SNAPSHOT</version>
     <packaging>jar</packaging>
 
     <name>jolpica-f1-java</name>
     <description>Type-safe Java SDK for the Jolpica F1 API (community successor to Ergast)</description>
-    <url>https://github.com/guillaumefalourd/jolpica-f1-java</url>
+    <url>https://github.com/wasup00/jolpica-f1-java</url>
 
     <licenses>
         <license>
@@ -22,15 +22,15 @@
 
     <developers>
         <developer>
-            <id>guillaumefalourd</id>
-            <name>Guillaume Falourd</name>
+            <id>wasup00</id>
+            <name>wasup00</name>
         </developer>
     </developers>
 
     <scm>
-        <connection>scm:git:git://github.com/guillaumefalourd/jolpica-f1-java.git</connection>
-        <developerConnection>scm:git:ssh://github.com:guillaumefalourd/jolpica-f1-java.git</developerConnection>
-        <url>https://github.com/guillaumefalourd/jolpica-f1-java</url>
+        <connection>scm:git:git://github.com/wasup00/jolpica-f1-java.git</connection>
+        <developerConnection>scm:git:ssh://github.com:wasup00/jolpica-f1-java.git</developerConnection>
+        <url>https://github.com/wasup00/jolpica-f1-java</url>
     </scm>
 
     <properties>
