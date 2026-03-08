@@ -71,21 +71,20 @@ public class DriversRequest extends BaseRequestBuilder<DriverResponse, DriversRe
 
         @Override
         public boolean tryAdvance(Consumer<? super Driver> action) {
-            if (done) return false;
-            if (currentPage == null || !currentPage.hasNext()) {
-                String url = urlBuilder.build(endpoint(), pageLimit, currentOffset);
-                JolpicaResponse response = executor.execute(url);
-                DriverResponse pageResponse = DriverResponse.from(response.mrData());
-                currentPage = pageResponse.drivers().iterator();
-                if (!currentPage.hasNext()) { done = true; return false; }
-                currentOffset = pageResponse.offset() + pageResponse.limit();
-                if (!pageResponse.hasMore()) done = !currentPage.hasNext();
-            }
-            if (currentPage.hasNext()) {
+            if (currentPage != null && currentPage.hasNext()) {
                 action.accept(currentPage.next());
                 return true;
             }
-            return false;
+            if (done) return false;
+            String url = urlBuilder.build(endpoint(), pageLimit, currentOffset);
+            JolpicaResponse response = executor.execute(url);
+            DriverResponse pageResponse = DriverResponse.from(response.mrData());
+            currentPage = pageResponse.drivers().iterator();
+            if (!currentPage.hasNext()) { done = true; return false; }
+            currentOffset = pageResponse.offset() + pageResponse.limit();
+            if (!pageResponse.hasMore()) done = true;
+            action.accept(currentPage.next());
+            return true;
         }
     }
 }
